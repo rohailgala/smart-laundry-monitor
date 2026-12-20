@@ -1,0 +1,35 @@
+# Local credentials and configuration
+.env
+.env.*
+!.env.example
+secrets.h
+arduino_secrets.h
+secrets.json
+secrets.yaml
+secrets.yml
+config.local.*
+credentials.json
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+.oci/
+.ssh/
+
+# Local and generated files
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+build/
+dist/
+.pio/
+*.elf
+*.hex
+*.bin
+*.log
+.DS_Store
+Thumbs.db
