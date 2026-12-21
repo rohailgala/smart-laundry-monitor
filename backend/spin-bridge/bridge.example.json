@@ -1,0 +1,5 @@
+{
+  "device_token": "**DEVICE TOKEN**",
+  "ssh_host": "**USERNAME**@**SERVER HOST**",
+  "ssh_key_root": "**SSH KEY ROOT DIRECTORY**"
+}

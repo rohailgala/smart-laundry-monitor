@@ -1,0 +1,102 @@
+.washer-art{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:245px}.washer-body{position:relative;width:176px;height:215px;background:linear-gradient(105deg,#fdfdfd,#e4e4e4);border:1px solid #c8c8c8;border-radius:9px 9px 7px 7px;box-shadow:inset -8px 0 0 #dbdbdb,3px 5px 0 #cbcbcb;transform:rotate(-5deg);z-index:1}.washer-controls{height:43px;border-bottom:1px solid #d0d0d0;display:flex;align-items:center;gap:10px;padding:0 13px}.soap-drawer{width:34px;height:14px;border:1px solid #cccccc;border-radius:2px;box-shadow:inset 0 -3px 0 #e0e0e0}.control-display{background:#d6d6d6;color:#5e5e5e;font-size:7px;letter-spacing:.7px;padding:3px 4px;min-width:42px;text-align:center}.dial{border-radius:50%;width:19px;height:19px;background:#efefef;border:2px solid #c1c1c1;position:relative}.dial:after{content:'';height:6px;width:2px;background:#8f8f8f;position:absolute;top:1px;left:7px}.washer-door{position:absolute;width:119px;height:119px;top:62px;left:25px;border:10px solid #d8d8d8;border-radius:50%;box-shadow:0 2px 2px #a4a4a4,inset 0 0 0 2px #a9a9a9;background:#474747;padding:4px}.glass{position:relative;width:100%;height:100%;overflow:hidden;border-radius:50%;background:linear-gradient(150deg,#3c3c3c,#696969)}.glass-shine{position:absolute;top:7px;left:9px;width:35px;height:15px;border-top:3px solid #b5b5b575;border-radius:50%;transform:rotate(-40deg)}.laundry{position:absolute;border-radius:35%;background:#a1a1a1;bottom:0;left:8px;width:60px;height:45px;transform:rotate(25deg)}.laundry-two{background:#c5c5c5;left:42px;bottom:-7px;transform:rotate(-30deg)}.laundry-three{background:#868686;left:-10px;bottom:-8px;transform:rotate(-15deg)}.door-handle{position:absolute;right:-6px;top:31px;width:7px;height:24px;background:#b7b7b7;border-radius:4px}.bottom-line{position:absolute;bottom:16px;left:15px;width:29px;border-top:2px solid #cecece}.foot{position:absolute;width:20px;height:6px;background:#a8a8a8;bottom:-7px;z-index:-1;border-radius:0 0 3px 3px}.foot-left{left:12px}.foot-right{right:12px}
+body:has(.machine-card[data-state=available]) {
+  --accent:#165b43; --accent-hover:#104633; --tint:#e8f5ee; --accent-line:#bedccd; --canvas:#f5faf7;
+}
+body:has(.machine-card[data-state=running]) {
+  --accent:#194f9a; --accent-hover:#123c76; --tint:#e8f0fd; --accent-line:#bfd1ee; --canvas:#f5f8fd;
+}
+body:has(.machine-card[data-state=finished]) {
+  --accent:#805007; --accent-hover:#643d04; --tint:#fff2d9; --accent-line:#ead3a3; --canvas:#fffbf2;
+}
+/* Color the washer assembly using the same accent as its active status. */
+.machine-card:is([data-state=available],[data-state=running],[data-state=finished]) {
+  --washer-shell:color-mix(in srgb, var(--accent) 23%, white);
+  --washer-trim:color-mix(in srgb, var(--accent) 46%, white);
+  --washer-shadow:color-mix(in srgb, var(--accent) 68%, white);
+}
+.machine-card:is([data-state=available],[data-state=running],[data-state=finished]) .washer-body {
+  background:linear-gradient(110deg, var(--tint), var(--washer-shell) 58%, var(--washer-trim));
+  border-color:var(--washer-shadow);
+  box-shadow:inset -8px 0 0 var(--washer-trim), 3px 5px 0 var(--washer-shadow);
+}
+.machine-card:is([data-state=available],[data-state=running],[data-state=finished]) :is(.washer-controls,.soap-drawer,.dial,.bottom-line) {border-color:var(--washer-shadow)}
+.machine-card:is([data-state=available],[data-state=running],[data-state=finished]) :is(.soap-drawer,.dial) {background:var(--washer-shell)}
+.machine-card:is([data-state=available],[data-state=running],[data-state=finished]) .soap-drawer {box-shadow:inset 0 -3px 0 var(--washer-trim)}
+.machine-card:is([data-state=available],[data-state=running],[data-state=finished]) :is(.foot,.door-handle,.laundry) {background:var(--washer-trim)}
+.machine-card:is([data-state=available],[data-state=running],[data-state=finished]) .washer-door {
+  border-color:var(--washer-trim);
+  background:var(--accent-hover);
+  box-shadow:0 2px 2px var(--washer-shadow), inset 0 0 0 2px var(--accent);
+}
+.machine-card:is([data-state=available],[data-state=running],[data-state=finished]) .glass {background:linear-gradient(150deg,var(--accent-hover),var(--accent))}
+.machine-card:is([data-state=available],[data-state=running],[data-state=finished]) .glass-shine {border-top-color:var(--washer-trim)}
+.machine-card:is([data-state=available],[data-state=running],[data-state=finished]) .laundry-two {background:var(--washer-shell)}
+.machine-card:is([data-state=available],[data-state=running],[data-state=finished]) .laundry-three {background:var(--washer-shadow)}
+.machine-card:is([data-state=available],[data-state=running],[data-state=finished]) .ground-shadow {background:color-mix(in srgb,var(--accent) 23%,transparent)}
+.machine-card:is([data-state=available],[data-state=running],[data-state=finished]) .dial::after {background:var(--accent)}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{--accent:#202020;--accent-hover:#000;--tint:#eee;--line:#dedfdf;margin:auto;width:min(1100px,92%);font:1rem/1.45 system-ui,sans-serif;color:#17191b;background:white}
+header,.demo-controls,.state-buttons,.cycle-info,.queue-row,li,.alert{display:flex;align-items:center;gap:14px}
+header{height:80px;border-bottom:1px solid var(--line);font-weight:500}
+header strong{font-size:2rem;letter-spacing:-.08em;color:var(--accent);line-height:1}
+header span,footer,small,.event-time,.cycle-info span{color:#555b60;font-size:.875rem}
+header span,#reset-demo,.elapsed,.queue-row button,.event-time,.alert button{margin-left:auto}
+.demo-controls{padding:20px 0;flex-wrap:wrap}
+button,input{font:inherit;color:inherit;border:1px solid #c8ccca;background:white;border-radius:6px;padding:10px 17px}
+button{cursor:pointer;font-weight:550;font-size:.925rem;transition:background .15s}
+button:hover{background:#eee}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.state-buttons{gap:0}
+.state-buttons button,#reset-demo{border:none;background:none;color:#56595b;padding:9px 14px}
+.state-buttons button:is(:hover,[aria-pressed=true]){background:var(--tint);color:var(--accent)}
+#reset-demo:hover{text-decoration:underline}
+.dashboard{display:grid;grid-template-columns:minmax(0,2.25fr) 1fr;gap:4%}
+.machine-card{display:grid;grid-template-columns:1fr 200px;align-items:center;padding:clamp(24px,4vw,56px);background:var(--tint);border-radius:12px;min-height:365px;gap:20px;transition:background .25s}
+h1,h2,p,ol{margin:0}
+h1{font-size:clamp(3rem,5.2vw,4.65rem);font-weight:580;letter-spacing:-.065em;line-height:1.12;color:var(--accent);margin:6px 0 12px}
+h2{font-size:1.25rem;letter-spacing:-.035em;font-weight:620}
+p{color:#454a4a;max-width:34ch}
+.primary{margin-top:26px;background:var(--accent);color:white;border:none;padding:13px 24px}
+.primary:hover{background:var(--accent-hover)}
+.washer-body{transform:none}
+.ground-shadow{position:absolute;bottom:0;width:180px;height:12px;background:#0002;filter:blur(6px);border-radius:50%}
+@media(prefers-reduced-motion:no-preference){[data-state=running] .glass{animation:turn 6s linear infinite}}
+@keyframes turn{to{transform:rotate(360deg)}}
+.cycle-info{margin-top:18px;gap:10px}
+.cycle-info span,small{display:block}
+.avatar,.activity-dot{display:none!important}
+.cycle-info strong,.queue-row strong,li{overflow-wrap:anywhere}
+aside section{position:relative;padding:20px 0}
+aside section+section{border-top:1px solid var(--line)}
+aside p{margin-top:12px}
+#queue-count{float:right;color:#656565;font-weight:400}
+#queue-list{margin:15px 0;color:#52585a}
+.queue-row button,.alert button,.dialog-close{border:none;background:none;font-size:1.4rem;padding:4px 10px}
+#notify-toggle{position:absolute;right:0;top:17px;padding:6px 10px 6px 34px;border-radius:20px;font-size:.875rem}
+#notify-toggle:before{content:"";position:absolute;left:7px;top:7px;width:16px;height:16px;border-radius:50%;background:#777}
+#notify-toggle[aria-pressed=true]{background:var(--accent);color:white;padding:6px 34px 6px 10px}
+#notify-toggle[aria-pressed=true]:before{left:auto;right:7px;background:white}
+.alert{background:var(--tint);padding:16px;margin-top:15px}
+.recent{margin:36px 0}
+ol{padding:0;margin-top:14px}
+li{padding:15px 0;border-top:1px solid var(--line)}
+.event-time{white-space:nowrap;font-variant-numeric:tabular-nums}
+footer{padding:20px 0;border-top:1px solid var(--line)}
+dialog{border:none;border-radius:12px;padding:32px;width:min(420px,92vw)}
+dialog::backdrop{background:#1117}
+.dialog-close{position:absolute;right:8px;top:6px}
+dialog label,dialog input{display:block;margin-top:12px;width:100%}
+.small-note{font-size:.875rem;margin-top:8px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#222;color:white;padding:12px 20px;border-radius:6px;width:max-content;max-width:90%;z-index:2}
+@media(max-width:910px){
+.dashboard{display:block}aside{display:grid;grid-template-columns:1fr 1fr;gap:30px}aside section+section{border:none}.recent{margin:12px 0}}
+@media(max-width:620px){
+header{gap:9px;height:64px;font-size:.875rem}header span{font-size:.8rem}
+.demo-controls{gap:6px;padding:10px 0}.state-buttons{width:100%;justify-content:space-between}.state-buttons button,#reset-demo{padding:9px 5px;font-size:.875rem}
+.machine-card{position:relative;display:block;min-height:0;padding:24px 18px}
+.washer-art{position:absolute;right:4px;top:18px;transform:scale(.42);transform-origin:top right;width:190px}
+h1{font-size:clamp(2rem,9vw,3rem);margin-bottom:32px}
+aside{display:block}aside section+section{border-top:1px solid var(--line)}
+}

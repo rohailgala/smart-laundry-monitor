@@ -1,0 +1,10 @@
+.env
+private/
+data/
+caddy-data/
+caddy-config/
+bridge-download.json
+household-access.txt
+__pycache__/
+*.sqlite3*
+.git/

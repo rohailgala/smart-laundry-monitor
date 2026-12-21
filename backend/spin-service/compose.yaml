@@ -1,0 +1,32 @@
+services:
+  web:
+    build: .
+    image: spin-service:local
+    container_name: spin-web
+    restart: unless-stopped
+    network_mode: host
+    env_file: .env
+    volumes:
+      - ./data:/data
+    read_only: true
+    tmpfs: /tmp
+    mem_limit: 160m
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    logging:
+      options: {max-size: 5m, max-file: '2'}
+  notifications:
+    image: spin-service:local
+    container_name: spin-notifications
+    restart: unless-stopped
+    command: [python, -u, notify.py]
+    env_file: .env
+    volumes:
+      - ./data:/data
+    read_only: true
+    tmpfs: /tmp
+    mem_limit: 96m
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    logging:
+      options: {max-size: 5m, max-file: '2'}

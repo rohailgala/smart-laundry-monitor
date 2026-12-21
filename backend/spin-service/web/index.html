@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ed">
+  <meta name="description" content="Spin: your shared household laundry dashboard, connected through an Arduino sensor.">
+  <title>Spin · Household laundry</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar wrap">
+    <a class="brand" href="#" aria-label="Spin home"><span class="brand-icon" aria-hidden="true">↻</span> spin<span class="brand-period">.</span></a>
+    <span class="house-label">HOUSEHOLD LAUNDRY</span>
+    <button id="sign-out" class="text-button" hidden>Sign out</button><span class="demo-badge"><span></span> Shared household</span>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <div><p class="eyebrow">LESS CHECKING. MORE LIVING.</p><h1>One washer.<br>Everyone in the loop.</h1></div>
+      <p class="intro-copy">See when a load is running, when it’s done,<br class="desktop-break"> and when it’s your turn.</p>
+    </section>
+
+    <div class="demo-strip"><span class="mini-icon" aria-hidden="true">◈</span><p id="service-note"><strong>Your household, in sync.</strong> Checking the sensor connection…</p></div>
+
+    <div class="dashboard">
+      <section class="machine-card" aria-labelledby="washer-title" data-state="offline">
+        <div class="card-top"><div><p class="eyebrow">MACHINE 01</p><h2 id="washer-title">The washer</h2></div><span class="connection" id="connection"><i></i> Connecting</span></div>
+        <div class="machine-content">
+          <div class="status-content" aria-live="polite" aria-atomic="true">
+            <div class="status-tag" id="status-tag">CHECKING CONNECTION</div>
+            <h3 id="status-title">One moment.</h3>
+            <p id="status-description">Connecting to your household. No machine status has been confirmed yet.</p>
+            <div class="cycle-info" id="cycle-info" hidden><span class="avatar" id="owner-initial">Y</span><div><strong id="owner-name">You</strong><span id="cycle-detail">Current load</span></div><div class="elapsed"><strong id="elapsed-time">18m</strong><span>since detection</span></div></div>
+            <button class="primary" id="main-action">Connecting <span aria-hidden="true">↗</span></button>
+            <button id="name-load" class="text-button" hidden>Add a name to this load</button><p class="action-note" id="action-note">The sensor never starts or stops the washer.</p>
+          </div>
+          <div class="washer-art" aria-hidden="true"><div class="washer-body"><div class="washer-controls"><div class="soap-drawer"></div><div class="control-display" id="washer-display">READY</div><div class="dial"></div></div><div class="washer-door"><div class="glass"><div class="laundry laundry-one"></div><div class="laundry laundry-two"></div><div class="laundry laundry-three"></div><div class="glass-shine"></div></div><div class="door-handle"></div></div><div class="bottom-line"></div><div class="foot foot-left"></div><div class="foot foot-right"></div></div><div class="ground-shadow"></div><span class="art-caption" id="art-caption">A little less laundry limbo.</span></div>
+        </div>
+        <div class="machine-bottom"><span><i class="state-dot"></i><span id="bottom-status">Status not confirmed</span></span><span id="bottom-detail">Waiting for readings</span></div>
+      </section>
+
+      <aside class="side-column">
+        <section class="queue-card" aria-labelledby="queue-title"><div class="section-heading"><h2 id="queue-title">Who’s next?</h2><span id="queue-count" class="count">0</span></div><p class="muted">A little coordination goes a long way.</p><div id="queue-list" class="queue-list"><div class="queue-empty"><span aria-hidden="true">↳</span><p>No one’s waiting.<br><strong>Take the next spot.</strong></p></div></div><button id="join-queue" class="secondary">Join the queue <span aria-hidden="true">+</span></button><p class="small-note">Shared with everyone in your household</p></section>
+        <section class="notify-card"><span class="bell" aria-hidden="true">♧</span><div><h2>A heads-up, without the trip.</h2><p>A Telegram message goes to the paired owner chat when a detected cycle ends.</p><p id="notification-status" class="notification-status">Alerts are automatic.</p></div></section>
+      </aside>
+    </div>
+
+    <section id="alert" class="alert" role="status" hidden><span class="alert-icon" aria-hidden="true">✓</span><div><strong>The sensor detected a finished cycle.</strong><p>The clothes are ready to collect. The washer becomes available once they’re out.</p></div><button id="dismiss-alert" aria-label="Dismiss finished notice">×</button></section>
+
+    <section class="lower-grid">
+      <div class="activity-section"><div class="section-heading"><h2>Room activity</h2><span class="subtle-label">SHARED UPDATES</span></div><ol id="activity-list" class="activity-list"></ol></div>
+      <div class="how-it-works"><p class="eyebrow">FINISHED ≠ AVAILABLE</p><h2>Done washing.<br>Not quite done sharing.</h2><p>A quiet washer can still have clothes inside. Whoever collects the load taps <strong>“Clothes collected”</strong> so everyone knows it’s free.</p><div class="state-journey"><span>Running</span><b>→</b><span>Finished</span><b>→</b><span class="last">Available</span></div></div>
+    </section>
+
+
+  </main>
+  <footer class="wrap"><span class="footer-brand">spin.</span><p>Built for a shared home. Inspired by one Arduino and a laundry problem.</p><span>CONNECTED PROTOTYPE / 02</span></footer>
+
+  <dialog id="name-dialog"><form id="name-form"><button class="dialog-close" type="button" aria-label="Close dialog">×</button><p class="eyebrow">LET’S KEEP EVERYONE IN THE LOOP</p><h2 id="dialog-title">Whose load is it?</h2><p id="dialog-description">Add your name, then start the washer using its own controls.</p><label for="person-name">Display name</label><input id="person-name" name="person-name" required maxlength="24" autocomplete="off" placeholder="e.g. User A"><p class="small-note">Visible to your household. Use a first name or nickname.</p><button class="primary" type="submit" id="dialog-submit">Arm the monitor ↗</button></form></dialog>
+  <dialog id="login-dialog"><form id="login-form"><p class="eyebrow">WELCOME HOME</p><h2>Your laundry room.</h2><p>Enter the shared household password to see the washer and queue.</p><label for="household-password">Household password</label><input id="household-password" type="password" autocomplete="current-password" required maxlength="100"><p id="login-error" role="alert"></p><button class="primary" type="submit">Open the dashboard ↗</button></form></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

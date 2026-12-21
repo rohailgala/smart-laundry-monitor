@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f7">
+  <meta name="description" content="Spin: a household laundry dashboard prototype. Explore availability, cycle completion, and collection with clearly labeled demo data.">
+  <title>Spin · Household laundry</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header><strong>spin.</strong> Laundry room <span>Interactive demo</span></header>
+<main>
+<div class="demo-controls"><div class="state-buttons" role="group" aria-label="Simulated machine status"><button data-demo-state="available" aria-pressed="true">Available</button><button data-demo-state="running" aria-pressed="false">Running</button><button data-demo-state="finished" aria-pressed="false">Finished</button><button data-demo-state="offline" aria-pressed="false">Offline</button></div><button id="reset-demo">Reset demo</button></div>
+<div class="dashboard">
+<section class="machine-card" data-state="available">
+<div aria-live="polite"><b>Shared washer</b>
+<h1 id="status-title"></h1><p id="status-description"></p>
+<div class="cycle-info" id="cycle-info" hidden><span class="avatar" id="owner-initial">Y</span><div><strong id="owner-name">You</strong><span id="cycle-detail">Current load</span></div><div class="elapsed"><strong id="elapsed-time">18m</strong><span>elapsed</span></div></div>
+
+<button class="primary" id="main-action"></button></div>
+<div class="washer-art" aria-hidden="true"><div class="washer-body"><div class="washer-controls"><div class="soap-drawer"></div><div class="control-display" id="washer-display">READY</div><div class="dial"></div></div><div class="washer-door"><div class="glass"><div class="laundry laundry-one"></div><div class="laundry laundry-two"></div><div class="laundry laundry-three"></div><div class="glass-shine"></div></div><div class="door-handle"></div></div><div class="bottom-line"></div><div class="foot foot-left"></div><div class="foot foot-right"></div></div><div class="ground-shadow"></div></div>
+</section>
+<aside><section><h2>Queue <span id="queue-count"></span></h2><div id="queue-list"></div><button id="join-queue">Join queue</button></section>
+<section><h2>Cycle alerts</h2><p>Show a message here when the wash ends.</p><button id="notify-toggle" aria-pressed="false"></button></section></aside>
+</div>
+<section id="alert" class="alert" role="status" hidden><span class="alert-icon" aria-hidden="true">✓</span><div><strong>Demo alert: the cycle is finished.</strong><p>The clothes are ready to collect. The washer becomes available once they’re out.</p></div><button id="dismiss-alert" aria-label="Dismiss demo alert">×</button></section>
+
+
+<section class="recent"><h2>Recent activity</h2><ol id="activity-list"></ol></section>
+<footer>Simulated washer · Changes stay in this tab. Phone alerts are disconnected.</footer>
+</main>
+<dialog id="name-dialog"><form id="name-form"><button class="dialog-close" type="button" aria-label="Close dialog">×</button><h2 id="dialog-title">Whose load is it?</h2><p id="dialog-description">Add a name for this simulated load.</p><label for="person-name">Display name</label><input id="person-name" name="person-name" required maxlength="24" autocomplete="off" placeholder="e.g. User A"><p class="small-note">Used only in this browser’s demo. No account needed.</p><button class="primary" type="submit" id="dialog-submit">Start demo load</button></form></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

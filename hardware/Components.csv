@@ -1,0 +1,16 @@
+Reference,Quantity,Component,Connection or specification
+U1,1,Uno R3 compatible,"5 V controller, USB serial at 115200 baud"
+U2,1,MPU accelerometer / gyro,"I2C 0x68, SDA to A4, SCL to A5. See supply note."
+LCD1,1,16 x 2 parallel character LCD,"RS D12, E D7, LCD D4 through D7 to D5, D4, D3, D2"
+RV1,1,LCD contrast potentiometer,"Wiper to LCD pin 3. Value unspecified, 10 kOhm suggested."
+R1,1,Approx. 220 ohm resistor,"LCD backlight anode, pin 15"
+R2,1,220 ohm resistor,Series resistor for the D13 indicator
+R3-R5,3,220 ohm resistors,"One per RGB channel, red, green and blue respectively"
+D1,1,Single-color LED,D13 via R2. On while the monitor is armed or done.
+D2,1,Common-cathode RGB LED,"Red D11, green D10, blue D9 via R3-R5. Common to GND."
+BZ1,1,Tone-compatible buzzer,"D8 to positive, negative to GND. Firmware plays 1 kHz."
+SW1,1,Illuminated momentary button,"Normally open, D6 to GND. Separate 5 V indicator."
+BB1,1,Solderless breadboard,Common ground for all modules
+W1,1 set,Jumper wires,Use suitable connectors for the modules and panel parts.
+CB1,1,USB data cable,Uno to host computer for power and serial data
+Case,1 set,Optional PLA enclosure,8 x 6 x 4 in body and 7.77 x 5.90 x 0.18 in sliding lid
