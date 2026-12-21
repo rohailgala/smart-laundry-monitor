@@ -8,7 +8,7 @@ const copy = {
   running: ['A LOAD IS IN PROGRESS', 'Doing its thing.', 'The sensor detected sustained vibration. Check back here instead of making a trip.', 'Wash in progress', 'WASH', 'In use · please wait'],
   checking: ['CHECKING FOR COMPLETION', 'A quiet moment.', 'The washer has gone quiet. The detector waits five minutes to avoid mistaking a pause for the end.', 'Checking the quiet period', 'CHECK', 'In use · completion not confirmed'],
   finished: ['CLOTHES READY TO COLLECT', 'Freshly finished.', 'The detector says the cycle is done. Take out your clothes, then confirm collection so the next person knows it’s free.', 'Clothes collected', 'DONE', 'Finished · awaiting collection'],
-  offline: ['STATUS UNAVAILABLE', 'Out of touch.', 'The sensor connection is unavailable. Check the washer before using it. The laptop and USB bridge must stay connected.', 'Reconnect the sensor', '— —', 'Offline · machine status unknown'],
+  offline: ['STATUS UNAVAILABLE', 'Out of touch.', 'The sensor connection is unavailable. Check the washer before using it. The laptop and USB bridge must stay connected.', 'Reconnect the sensor', '--', 'Offline · machine status unknown'],
   sensor_error: ['SENSOR NEEDS ATTENTION', 'Let’s check the sensor.', 'Readings are missing or invalid. Check the sensor wiring. Quiet time is not counted while readings are missing.', 'Check the sensor', 'ERROR', 'Sensor error · status unknown']
 };
 function toast(text) { clearTimeout(timer); $('toast').textContent = text; $('toast').hidden = false; timer = setTimeout(() => $('toast').hidden = true, 6000); }
@@ -46,7 +46,7 @@ function render() {
   $('owner-name').textContent = state.owner || 'Unclaimed load';
   $('owner-initial').textContent = (state.owner || '?').charAt(0).toUpperCase();
   $('cycle-detail').textContent = state.status === 'finished' ? 'Ready to collect' : 'Current load';
-  $('elapsed-time').textContent = state.started_at ? Math.max(0, Math.floor(((state.finished_at || state.server_time) - state.started_at) / 60)) + 'm' : '—';
+  $('elapsed-time').textContent = state.started_at ? Math.max(0, Math.floor(((state.finished_at || state.server_time) - state.started_at) / 60)) + 'm' : '--';
   $('name-load').hidden = !['monitoring','running','checking','finished'].includes(state.status);
   $('name-load').textContent = state.owner ? 'Edit the load name' : 'Add a name to this load';
   $('art-caption').textContent = state.status === 'offline' ? 'Waiting for a connection.' : 'A little less laundry limbo.';
@@ -96,7 +96,7 @@ function openName(nextMode) {
   $('person-name').hidden = confirm; $('person-name').required = !confirm;
   document.querySelector('label[for="person-name"]').hidden = confirm;
   $('person-name').value = mode === 'name' ? state.owner : '';
-  $('dialog-submit').textContent = confirm ? 'I checked — the washer is empty' : mode === 'arm' ? 'Arm the monitor ↗' : mode === 'join' ? 'Join the queue ↗' : 'Save name';
+  $('dialog-submit').textContent = confirm ? 'I checked. The washer is empty' : mode === 'arm' ? 'Arm the monitor ↗' : mode === 'join' ? 'Join the queue ↗' : 'Save name';
   $('name-dialog').showModal();
 }
 $('main-action').onclick = () => { if (state) openName(state.status === 'available' ? 'arm' : 'collect'); };

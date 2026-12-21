@@ -8,7 +8,7 @@ const copy = {
   available: {"title":"Available","description":"Ready for a new load.","action":"Start load","display":"READY"},
   running: {"title":"Running","description":"The washer is in use.","action":"Finish demo cycle","display":"WASH"},
   finished: {"title":"Finished","description":"Collect the clothes to free up the washer.","action":"Clothes collected","display":"DONE"},
-  offline: {"title":"Offline","description":"Sensor disconnected. Check the washer in person.","action":"Choose demo state","display":"— —"},
+  offline: {"title":"Offline","description":"Sensor disconnected. Check the washer in person.","action":"Choose demo state","display":"--"},
 };
 function toast(message) { clearTimeout(toastTimer); $('toast').textContent = message; $('toast').hidden = false; toastTimer = setTimeout(() => { $('toast').hidden = true; }, 5000); }
 function event(message, detail = '') {
